@@ -1,0 +1,1 @@
+fn main(){let s=sidewall::scan::scan();let o:Vec<_>=s.games.iter().filter(|g|g.owned).collect();println!("{} here, {} owned",s.games.iter().filter(|g|!g.owned&&!g.quiet).count(),o.len());for g in o{println!("{} | {} | {}h",g.name,g.id,g.seconds/3600)}}

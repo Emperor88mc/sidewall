@@ -1,0 +1,14 @@
+name: An idea
+description: Something Sidewall could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to be able to do?
+      description: Say what you're trying to do, not only the button you'd add.
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?

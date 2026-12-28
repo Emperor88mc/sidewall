@@ -1,0 +1,78 @@
+SIDEWALL - OPEN ALPHA 1
+
+A bookshelf for every game on your PC. Free, for Windows 10 and 11 (64-bit).
+
+STARTING IT
+Unzip it anywhere and double-click Sidewall.exe. That one file is the whole
+program. Windows may say "Windows protected your PC" because the program isn't
+signed yet. If you got it from the official download page, choose More info,
+then Run anyway. If you got it anywhere else, don't.
+
+F11 fills your main monitor with a bookshelf of every game, and goes back.
+Pick a different monitor in Settings, Full screen goes on.
+
+GETTING AROUND       Keyboard           Mouse                 Controller
+Change game          Arrows             Point, or click       Stick or D-pad
+Jump further         Page Up / Down     Scroll                LB / RB
+Play                 Enter              Double-click          A
+Walk the buttons     Tab                                      D-pad down
+Tune                 Tune button        Tune button           X
+Options for a game   Options button     Right-click           Y
+Settings             Settings button    Settings button       Menu
+Back                 Esc                                      B
+Find a game          Just start typing
+What should I play?  Top bar            Top bar               View
+
+Bring Sidewall back from anywhere: Ctrl + Alt + G (with Shift too on keyboards
+where that types a character)
+
+WHAT WORKS
+Finds games from Steam, Epic, Xbox, Riot, Ubisoft, Rockstar, GOG, EA,
+Battle.net and Prism Launcher, plus anything you add. A game you have in two
+stores shows once, and Play uses the best launcher. Minecraft is one entry that
+asks which launcher or version. While a game is up, Play becomes Stop. The Not
+installed tab shows what you own on Steam and Epic. The Store tab shows free
+games and sales. Installing and buying always finish in Steam or Epic itself.
+
+WHAT'S STILL ROUGH (this is an alpha)
+- Tested on very few PCs so far. Expect surprises on unusual setups.
+- GOG, EA and Battle.net are new and haven't met a real library yet. If a game
+  is missing, use Settings, Add a game.
+- Not installed only lists games Steam and Epic clearly say are yours, so an
+  Epic game or two may be missing.
+- CurseForge and Modrinth packs open through their own apps.
+- The Store tab uses public pages from Steam and Epic that can change without
+  warning, so it may break now and then.
+- English only.
+
+TUNING
+Tune only changes the same settings files a game's own video menu writes, only
+when you press Apply, and only while that game is closed. "Undo Sidewall's
+changes" puts them back, and copies of the originals are kept in
+%LOCALAPPDATA%\Sidewall\backup. Tune this PC changes Windows settings such as
+Game Mode and monitor speed, again only when you choose to, with its own undo.
+
+PRIVACY
+No account, no ads, no tracking, and nothing is sent to whoever makes Sidewall.
+It goes online only to fetch game pictures from Steam and Epic (asking Steam
+by name for games from other stores), and when you open the Store tab, for
+what's on sale and what you search for. Those requests go straight to Steam
+and Epic. It reads your launchers' own files to list your games, and never
+reads passwords. To tell which Minecraft is running it looks at how Java was
+started. That is never saved or sent.
+
+REPORTING A PROBLEM
+Settings, Report a problem copies a short report without your Windows user name.
+Paste it on the page where you downloaded Sidewall and say what you were doing.
+
+REMOVING IT
+First use the Undo buttons in Tune if you want your old settings back.
+In Settings, turn off "Open when I sign in" and choose Close Sidewall.
+Then delete Sidewall.exe and the folder %LOCALAPPDATA%\Sidewall.
+
+THE SMALL PRINT
+Sidewall is an independent project. It isn't made, endorsed or sponsored by
+Valve, Epic Games, Microsoft, Riot Games, Ubisoft, Rockstar Games or any other
+game company. Names, logos and pictures belong to their owners.
+It comes as is, without any warranty. Use it at your own risk.
+Built with open source software: see Licenses.txt.

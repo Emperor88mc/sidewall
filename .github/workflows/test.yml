@@ -1,0 +1,36 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+env:
+  CARGO_BUILD_TARGET: x86_64-pc-windows-gnu
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Tests on a made-up PC
+            run: cargo test --locked --no-fail-fast --features pretend --test ui --test engine --test launchers --test old_undo --test bare --test monkey
+            flags: -C link-arg=-Wl,--no-gc-sections
+          - name: Tests without it
+            run: cargo test --locked --no-fail-fast --lib --test picks --test store_screen --test stopping
+            flags: -C link-arg=-Wl,--no-gc-sections
+          - name: Release build
+            run: cargo build --release --locked --bin Sidewall
+            flags: ""
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.101.0 --profile minimal --target x86_64-pc-windows-gnu
+      - run: rustup default 1.101.0
+      - run: ${{ matrix.run }}
+        env:
+          # Without --no-gc-sections, unoptimised builds lose some links to Windows functions and crash on start.
+          RUSTFLAGS: ${{ matrix.flags }}
+          SIDEWALL_RELEASE: "1"

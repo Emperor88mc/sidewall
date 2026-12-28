@@ -1,0 +1,32 @@
+# Your own style for Sidewall. Save this file and the change shows a few seconds later.
+# Take the # off the front of a setting to switch it on, or delete the line to go back to normal.
+
+# Color of the bar and menus, 0 to 360
+# hue = 265
+
+# How strong that color is, 0 to 100
+# saturation = 40
+
+# How light the background is, 0 to 40
+# background = 12
+
+# Space between closed games
+# gap = 3
+
+# Rounded corners on games and covers
+# corners = 0
+
+# Brightness of closed games, 10 to 100
+# slat_light = 80
+
+# Height of the bar at the bottom
+# bar = 14
+
+# How quickly games open, 4 to 60
+# speed = 18
+
+# Size of covers
+# cover = 19
+
+# Loudness of the sounds, 0 to 200
+# volume = 100

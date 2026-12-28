@@ -1,0 +1,22 @@
+name: Something's wrong
+description: A crash, a missing game, or anything that doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got instead. A picture helps.
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes:
+      label: Which launcher is it about?
+      multiple: true
+      options: [None in particular, Steam, Epic, Xbox, Riot, Ubisoft, Rockstar, GOG, EA, Battle.net, Minecraft or Prism, A game I added]
+  - type: textarea
+    id: report
+    attributes:
+      label: Sidewall's report
+      description: In Sidewall, choose Settings, Report a problem, then paste it here. Read it over first and take out anything you'd rather keep to yourself.
+      render: text
