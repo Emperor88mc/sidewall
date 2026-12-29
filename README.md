@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Emperor88mc/sidewall/releases/download/v3.7.3/Sidewall-Open-Alpha-1.zip"><b>⬇ Download for Windows</b></a>
-  &nbsp;·&nbsp; free, 2.5 MB, nothing to install &nbsp;·&nbsp;
+  &nbsp;·&nbsp; free, under 3 MB, nothing to install &nbsp;·&nbsp;
   <a href="#questions">Questions</a>
   &nbsp;·&nbsp; <a href="#build-it-yourself">Build it</a>
 </p>
