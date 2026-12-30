@@ -62,6 +62,15 @@ fn a_launcher_you_picked_stays_picked() {
 }
 
 #[test]
+fn prices_without_decimals() {
+    // Steam sends yen in hundredths: 198000 is ¥1,980, which should not pick up a needless .00.
+    assert_eq!(shop::money(198_000, "JPY"), "1980 JPY");
+    assert_eq!(shop::money(220_000, "KRW"), "2200 KRW");
+    assert_eq!(shop::money(1999, "USD"), "$19.99");
+    assert_eq!(shop::money(0, "JPY"), "Free");
+}
+
+#[test]
 fn store_words() {
     assert_eq!(shop::text("<p>Fight &amp; build</p><br/>with&nbsp;friends &quot;now&quot;"), "Fight & build with friends \"now\"");
     let d: serde_json::Value = serde_json::json!({

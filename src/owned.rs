@@ -89,10 +89,13 @@ pub fn steam_licenses(b: &[u8], account: u32) -> Option<HashSet<u32>> {
     }
     fine.then_some(out)
 }
+/// The account signed in to Steam right now. None if Steam is closed or signed out.
+pub(crate) fn steam_signed_in() -> Option<u32> {
+    crate::sys::reg_str(crate::sys::Hive::User, r"Software\Valve\Steam\ActiveProcess", "ActiveUser").and_then(|s| s.parse::<u32>().ok()).filter(|n| *n != 0)
+}
 /// The account signed in to Steam, or the last one that was.
-fn steam_account(root: &Path) -> Option<u32> {
-    let now = crate::sys::reg_str(crate::sys::Hive::User, r"Software\Valve\Steam\ActiveProcess", "ActiveUser").and_then(|s| s.parse::<u32>().ok()).filter(|n| *n != 0);
-    now.or_else(|| {
+pub(crate) fn steam_account(root: &Path) -> Option<u32> {
+    steam_signed_in().or_else(|| {
         let v = crate::vdf::Vdf::parse(&String::from_utf8_lossy(&read_bytes(&root.join("config").join("loginusers.vdf")).ok()?));
         let id = v.get("users")?.kids.iter().find(|u| u.1.num("MostRecent") == 1)?.0.parse::<u64>().ok()?;
         Some(id as u32) // the lower half of the long number is the account

@@ -22,4 +22,20 @@ fn other_launchers() {
     // Ubisoft never says what its games run as, so it is worked out from the folder, leaving out what isn't the game.
     assert_eq!(g[3].processes, ["FarCry5"]); assert_eq!(g[2].processes, ["witcher3"]);
     assert_eq!(g[0].ways[0].args, "--exec=\"launch Pro\""); assert!(g[1].ways[0].target.ends_with("Titanfall2.exe")); assert!(g[2].ways[1].args.starts_with("/command=runGame /gameId=1207664663 /path=\""));
+
+    // Nobody signed in to Steam: play time still comes from every account, keeping the largest numbers.
+    let r = std::env::temp_dir().join("sidewall-steam-hours"); let _ = fs::remove_dir_all(&r);
+    std::env::set_var("SIDEWALL_FAKE", &r);
+    let put = |p: &str, s: &str| { let f = r.join("C").join(p); fs::create_dir_all(f.parent().unwrap()).unwrap(); fs::write(f, s).unwrap(); };
+    let steam = "Program Files (x86)/Steam";
+    put(&format!("{steam}/steamapps/appmanifest_730.acf"), "\"AppState\"\n{\n\t\"appid\"\t\t\"730\"\n\t\"name\"\t\t\"Counter-Strike 2\"\n\t\"StateFlags\"\t\t\"4\"\n\t\"installdir\"\t\t\"Counter-Strike 2\"\n}\n");
+    fs::create_dir_all(r.join("C").join(steam).join("steamapps/common/Counter-Strike 2")).unwrap();
+    let times = |mins: i64, last: i64| format!("\"UserLocalConfigStore\"\n{{\n\"Software\"\n{{\n\"Valve\"\n{{\n\"Steam\"\n{{\n\"apps\"\n{{\n\"730\"\n{{\n\"LastPlayed\"\t\"{last}\"\n\"Playtime\"\t\"{mins}\"\n}}\n}}\n}}\n}}\n}}\n}}\n");
+    put(&format!("{steam}/userdata/111/config/localconfig.vdf"), &times(60, 100));
+    put(&format!("{steam}/userdata/222/config/localconfig.vdf"), &times(180, 200));
+    // Steam is signed out, but 111 was the last account. That must not hide 222's hours.
+    put(&format!("{steam}/config/loginusers.vdf"), "\"users\"\n{\n\"76561197960265839\"\n{\n\"MostRecent\"\t\t\"1\"\n}\n\"76561197960265950\"\n{\n\"MostRecent\"\t\t\"0\"\n}\n}\n");
+    fs::write(r.join("reg.txt"), r"Software\Valve\Steam\ActiveProcess|ActiveUser|0").unwrap();
+    let g = sidewall::scan::scan().games.into_iter().find(|g| g.id == "steam:730").expect("Counter-Strike 2");
+    assert_eq!((g.seconds, g.last), (180 * 60, 200));
 }

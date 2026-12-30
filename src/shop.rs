@@ -28,8 +28,13 @@ fn get(url: &str) -> Option<Value> {
 }
 pub fn money(cents: i64, currency: &str) -> String {
     if cents <= 0 { return "Free".into(); }
-    let n = format!("{}.{:02}", cents / 100, cents % 100);
+    // Steam always sends hundredths. Yen, won and a few others are whole units, so 198000 is 1980, not 1980.00.
+    let n = if whole(currency) { format!("{}", cents / 100) } else { format!("{}.{:02}", cents / 100, cents % 100) };
     match currency { "USD" | "" => format!("${n}"), "GBP" => format!("\u{a3}{n}"), "EUR" => format!("{n}\u{20ac}"), c => format!("{n} {c}") }
+}
+/// Currencies Steam itself writes without a fractional part.
+fn whole(currency: &str) -> bool {
+    matches!(currency, "CLP" | "COP" | "CRC" | "IDR" | "INR" | "JPY" | "KRW" | "KZT" | "TWD" | "UAH" | "UYU" | "VND")
 }
 fn picture(url: &str) -> Option<PathBuf> { (!url.is_empty()).then(|| dir().join(format!("{:08x}.jpg", hash(url)))) }
 /// Only the stores' own picture servers.
