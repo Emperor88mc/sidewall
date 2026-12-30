@@ -348,14 +348,24 @@ impl Scan {
 
     fn steam_times(&mut self, root: &Path) -> HashMap<String, (i64, i64)> {
         let mut out: HashMap<String, (i64, i64)> = HashMap::new();
-        for u in dirs(&root.join("userdata")) {
+        // A shared PC keeps every account that ever signed in. Only this one's hours belong on the shelf.
+        // If nobody is signed in, fall back to every account, as before.
+        let signed_in = crate::owned::steam_account(root);
+        let users = match signed_in {
+            Some(id) => {
+                let u = root.join("userdata").join(id.to_string());
+                if u.is_dir() { vec![u] } else { vec![] }
+            }
+            None => dirs(&root.join("userdata")),
+        };
+        for u in users {
             let f = u.join("config").join("localconfig.vdf");
             let Ok(t) = read(&f) else { continue };
             let v = Vdf::parse(&t);
             let Some(apps) = v.path(&["UserLocalConfigStore", "Software", "Valve", "Steam", "apps"]) else { continue };
             for (id, a) in &apps.kids {
                 let e = out.entry(id.clone()).or_default();
-                *e = (e.0.max(a.num("LastPlayed")), e.1.max(a.num("Playtime")));
+                *e = if signed_in.is_some() { (a.num("LastPlayed"), a.num("Playtime")) } else { (e.0.max(a.num("LastPlayed")), e.1.max(a.num("Playtime"))) };
             }
         }
         out

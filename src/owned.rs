@@ -90,7 +90,7 @@ pub fn steam_licenses(b: &[u8], account: u32) -> Option<HashSet<u32>> {
     fine.then_some(out)
 }
 /// The account signed in to Steam, or the last one that was.
-fn steam_account(root: &Path) -> Option<u32> {
+pub(crate) fn steam_account(root: &Path) -> Option<u32> {
     let now = crate::sys::reg_str(crate::sys::Hive::User, r"Software\Valve\Steam\ActiveProcess", "ActiveUser").and_then(|s| s.parse::<u32>().ok()).filter(|n| *n != 0);
     now.or_else(|| {
         let v = crate::vdf::Vdf::parse(&String::from_utf8_lossy(&read_bytes(&root.join("config").join("loginusers.vdf")).ok()?));

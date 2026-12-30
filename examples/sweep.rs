@@ -15,10 +15,27 @@ impl eframe::App for Probe {
         self.last = a; self.n += 1;
         if t < 10.0 { c.request_repaint(); } else {
             let stat = |v: &[f32]| { let mut s = v.to_vec(); s.sort_by(f32::total_cmp); format!("avg {:.1} p95 {:.1} worst {:.1}", v.iter().sum::<f32>() / v.len() as f32, s[s.len() * 95 / 100], s[s.len() - 1]) };
-            let rss = std::fs::read_to_string("/proc/self/statm").unwrap().split(' ').nth(1).unwrap().parse::<usize>().unwrap() * 4 / 1024;
-            println!("frames {}  between frames ms: {}\n  our part ms: {}\n  games passed {}, sounds {}, memory {} MB", self.all.len(), stat(&self.all), stat(&self.cpu), self.picks.len(), self.app.knocks, rss);
+            println!("frames {}  between frames ms: {}\n  our part ms: {}\n  games passed {}, sounds {}, memory {} MB", self.all.len(), stat(&self.all), stat(&self.cpu), self.picks.len(), self.app.knocks, memory_mb());
             std::process::exit(0);
         }
+    }
+}
+/// Working set in megabytes. Linux reads `/proc`; Windows asks the process itself.
+fn memory_mb() -> usize {
+    #[cfg(windows)]
+    {
+        use std::mem::{size_of, zeroed};
+        use windows_sys::Win32::System::{ProcessStatus::{GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS}, Threading::GetCurrentProcess};
+        unsafe {
+            let mut c: PROCESS_MEMORY_COUNTERS = zeroed();
+            c.cb = size_of::<PROCESS_MEMORY_COUNTERS>() as u32;
+            if GetProcessMemoryInfo(GetCurrentProcess(), &mut c, c.cb) == 0 { return 0; }
+            c.WorkingSetSize / (1024 * 1024)
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        std::fs::read_to_string("/proc/self/statm").unwrap().split(' ').nth(1).unwrap().parse::<usize>().unwrap() * 4 / 1024
     }
 }
 fn main() {

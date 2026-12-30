@@ -82,6 +82,13 @@ fn steam(pc: &Pc) {
     pc.put(&format!("{s}/steamapps/appmanifest_999.acf"), "\"AppState\" { \"appid\" \"999\"");
     pc.put(&format!("{s}/userdata/2/config/localconfig.vdf"), "\"garbage {{{ ");
     pc.put(&format!("{s}/userdata/{ACCOUNT}/config/localconfig.vdf"), format!("\"UserLocalConfigStore\"\n{{\n\"Software\"\n{{\n\"Valve\"\n{{\n\"Steam\"\n{{\n\"apps\"\n{{\n{times}}}\n}}\n}}\n}}\n}}\n"));
+    // Another person who uses this PC. Their hours must not show while this account is signed in.
+    let mut theirs = String::new();
+    for &(id, _, days, hours) in STEAM {
+        let last = if days == 0 { 0 } else { pc.now - (days - 1).max(0) * DAY };
+        theirs += &format!("\"{id}\"\n{{\n\"LastPlayed\"\t\"{last}\"\n\"Playtime\"\t\"{}\"\n}}\n", (hours + 500) * 60);
+    }
+    pc.put(&format!("{s}/userdata/54321/config/localconfig.vdf"), format!("\"UserLocalConfigStore\"\n{{\n\"Software\"\n{{\n\"Valve\"\n{{\n\"Steam\"\n{{\n\"apps\"\n{{\n{theirs}}}\n}}\n}}\n}}\n}}\n"));
 
     let all: Vec<(u32, &str)> = OWNED.iter().copied().chain([NOT_MINE]).collect();
     let word = |n: u32| n.to_le_bytes().to_vec();
