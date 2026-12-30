@@ -349,8 +349,9 @@ impl Scan {
     fn steam_times(&mut self, root: &Path) -> HashMap<String, (i64, i64)> {
         let mut out: HashMap<String, (i64, i64)> = HashMap::new();
         // A shared PC keeps every account that ever signed in. Only this one's hours belong on the shelf.
-        // If nobody is signed in, fall back to every account, as before.
-        let signed_in = crate::owned::steam_account(root);
+        // If nobody is signed in, fall back to every account, as before. The last account that used Steam
+        // is not "signed in": that fallback is only for owned games.
+        let signed_in = crate::owned::steam_signed_in();
         let users = match signed_in {
             Some(id) => {
                 let u = root.join("userdata").join(id.to_string());

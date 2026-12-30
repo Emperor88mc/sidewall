@@ -33,7 +33,9 @@ fn other_launchers() {
     let times = |mins: i64, last: i64| format!("\"UserLocalConfigStore\"\n{{\n\"Software\"\n{{\n\"Valve\"\n{{\n\"Steam\"\n{{\n\"apps\"\n{{\n\"730\"\n{{\n\"LastPlayed\"\t\"{last}\"\n\"Playtime\"\t\"{mins}\"\n}}\n}}\n}}\n}}\n}}\n}}\n");
     put(&format!("{steam}/userdata/111/config/localconfig.vdf"), &times(60, 100));
     put(&format!("{steam}/userdata/222/config/localconfig.vdf"), &times(180, 200));
-    fs::write(r.join("reg.txt"), "").unwrap();
+    // Steam is signed out, but 111 was the last account. That must not hide 222's hours.
+    put(&format!("{steam}/config/loginusers.vdf"), "\"users\"\n{\n\"76561197960265839\"\n{\n\"MostRecent\"\t\t\"1\"\n}\n\"76561197960265950\"\n{\n\"MostRecent\"\t\t\"0\"\n}\n}\n");
+    fs::write(r.join("reg.txt"), r"Software\Valve\Steam\ActiveProcess|ActiveUser|0").unwrap();
     let g = sidewall::scan::scan().games.into_iter().find(|g| g.id == "steam:730").expect("Counter-Strike 2");
     assert_eq!((g.seconds, g.last), (180 * 60, 200));
 }
