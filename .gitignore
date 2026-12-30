@@ -1,2 +1,21 @@
+# Build output
 /target/
+
+# Local secrets and machine-specific files
 /private-words.txt
+.env
+.env.*
+!.env.example
+
+# Logs and caches
+*.log
+.cache/
+
+# OS and editor leftovers
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

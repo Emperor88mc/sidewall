@@ -1,11 +1,17 @@
 # Helping with Sidewall
 
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Be kind, and keep other people's private
+details out of issues and pull requests.
+
 ## You don't have to write code
 
 The best help right now is trying Sidewall on your own PC and saying what's wrong: a game that's missing, one that's
 listed but isn't yours, a picture that doesn't fit. In Sidewall, **Settings, Report a problem** copies a short report
 without your Windows user name. Read it over, then paste it into a
-[new issue](https://github.com/Emperor88mc/sidewall/issues/new/choose).
+[new issue](https://github.com/Emperor88mc/sidewall/issues/new/choose). Don't paste passwords,
+account names, or anything else you'd rather keep to yourself.
+
+Security problems go through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Code
 
