@@ -82,17 +82,21 @@ Windows only for now.
 
 ## Build it yourself
 
-With Rust and MinGW-w64 installed:
+You need a recent Rust toolchain, the `x86_64-pc-windows-gnu` target, and MinGW-w64:
 
+    rustup target add x86_64-pc-windows-gnu
     cargo build --release --locked --target x86_64-pc-windows-gnu --bin Sidewall
 
-[NOTES.md](NOTES.md) has the layout of the code, the tests and the details of building on Windows.
+That writes `target/x86_64-pc-windows-gnu/release/Sidewall.exe`. On Windows, `build-windows.ps1`
+builds the exe and runs every test. [NOTES.md](NOTES.md) has the layout of the code, the tests and
+the details of building on Windows.
 
 ## Help out
 
 Bug reports from PCs that aren't mine are the most useful thing right now.
 [CONTRIBUTING.md](CONTRIBUTING.md) says how, and the
 [good first issues](https://github.com/Emperor88mc/sidewall/labels/good%20first%20issue) are small jobs to start with.
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 If you like Sidewall, a star helps other people find it.
 
